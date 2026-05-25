@@ -1,0 +1,26 @@
+# Project is not pip-installable; runtime deps live in requirements.txt.
+# This file only configures ruff, mypy, and pytest.
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "TCH"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "imagehash",
+    "skimage.*",
+    "torchvision.*",
+    "streamlit.*",
+    "uvicorn.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
